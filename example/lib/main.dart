@@ -14,6 +14,28 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  bool? _canSupportsHaptic;
+  bool? _hasAmplitudeControl;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCapabilities();
+  }
+
+  Future<void> _loadCapabilities() async {
+    final canSupportsHaptic = await Gaimon.canSupportsHaptic;
+    final hasAmplitudeControl = await Gaimon.hasAmplitudeControl;
+    if (!mounted) return;
+    setState(() {
+      _canSupportsHaptic = canSupportsHaptic;
+      _hasAmplitudeControl = hasAmplitudeControl;
+    });
+  }
+
+  String _format(bool? value) =>
+      value == null ? '…' : (value ? '✅ yes' : '❌ no');
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -23,6 +45,34 @@ class _MyAppState extends State<MyApp> {
             padding: const EdgeInsets.all(20.0),
             child: Column(
               children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Device capabilities',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    // Same height as the buttons below, so the rows share their rhythm.
+                    SizedBox(
+                      height: kMinInteractiveDimension,
+                      child: Center(
+                        child: Text(
+                          'canSupportsHaptic: ${_format(_canSupportsHaptic)}',
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: kMinInteractiveDimension,
+                      child: Center(
+                        child: Text(
+                          'hasAmplitudeControl: '
+                          '${_format(_hasAmplitudeControl)}',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
                 Flexible(
                   flex: 2,
                   child: Column(

@@ -50,6 +50,7 @@ Quite simple right ? 😎
 | Name                    | Description                                                                                           | Android | iOS |
 | ----------------------- | ----------------------------------------------------------------------------------------------------- | ------- | --- |
 | `.canSupportsHaptic()`  | Check if haptic are supported or not                                                                  | ✅      | ✅  |
+| `.hasAmplitudeControl`  | Check if the device can vibrate at a chosen strength                                                  | ✅      | ✅  |
 | `.selection()`          | Use it on a tap event                                                                                 | ✅      | ✅  |
 | `.error()`              | Use it when an error occur                                                                            | ✅      | ✅  |
 | `.success()`            | Use it when a successful event occur                                                                  | ✅      | ✅  |

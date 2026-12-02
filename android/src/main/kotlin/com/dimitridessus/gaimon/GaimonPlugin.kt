@@ -35,6 +35,14 @@ class GaimonPlugin: FlutterPlugin, MethodCallHandler {
       return
     }
 
+    if (call.method == "hasAmplitudeControl") {
+      result.success(
+        vibrator != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && vibrator.hasVibrator() &&
+          vibrator.hasAmplitudeControl()
+      )
+      return
+    }
+
     // Every branch below drives the vibrator, which needs VibrationEffect (API 26).
     if (vibrator == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
       result.success(null)

@@ -12,6 +12,18 @@ class Gaimon {
     return await _channel.invokeMethod('canSupportsHaptic');
   }
 
+  /// check if the device can vibrate at a chosen strength
+  ///
+  /// When it can't, Android ignores the intensities given to
+  /// `patternFromData` and `patternFromWaveForm`: the whole pattern plays at
+  /// one fixed strength, often a strong one. Gaimon plays it anyway; an app
+  /// that would rather stay silent than vibrate strongly checks this first.
+  /// On iOS this is true wherever Core Haptics is supported, since it always
+  /// controls intensity.
+  static Future<bool> get hasAmplitudeControl async {
+    return await _channel.invokeMethod<bool>('hasAmplitudeControl') ?? false;
+  }
+
   /// generate a selection impact vibration
   static void selection() => HapticFeedback.selectionClick();
 

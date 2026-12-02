@@ -1,3 +1,6 @@
+# 1.6.0
+- Add `hasAmplitudeControl` to check if the device can vibrate at a chosen strength.
+
 # 1.5.1
 - Support Built-in Kotlin (AGP 9): no longer applies the Kotlin Gradle Plugin itself, so Flutter stops warning about it. Works with `android.builtInKotlin` set to `true` or `false` (thanks to @vjamrich 👍).
 - Fix Android impacts, notifications and AHAP transients feeling like a strong buzz by using the device's haptic primitives (API 31+) or predefined effects (API 29-30) and a 20 ms tap (thanks to @jim-caignard-betclic 👍).

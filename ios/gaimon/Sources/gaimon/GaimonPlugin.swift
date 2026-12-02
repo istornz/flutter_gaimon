@@ -22,6 +22,14 @@ public class GaimonPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegat
         result(false)
       }
       break
+    case "hasAmplitudeControl":
+      // A device with Core Haptics always plays the intensity it is given, so it has amplitude control whenever Core Haptics is supported.
+      if #available(iOS 13.0, *) {
+        result(CHHapticEngine.capabilitiesForHardware().supportsHaptics)
+      } else {
+        result(false)
+      }
+      break
     case "selection":
       if #available(iOS 10.0, *) {
         let feedback = UISelectionFeedbackGenerator()
